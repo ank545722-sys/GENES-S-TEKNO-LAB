@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis Tekno Lab | PlayStation & Xbox Oyun Konsolları Tamiri ve Bilgisayar Teknik Servisi</title>
+    <meta name="description" content="Genesis Tekno Lab - Ankara Sincan Temelli PlayStation 5, PS5 Pro, PS4, PS3, Xbox Series X/S oyun konsolları ve bilgisayar anakart teknik servisi.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#050811',
+                        },
+                        psblue: {
+                            400: '#38bdf8',
+                            500: '#0070d1',
+                            600: '#005bb5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-blue-500/30 selection:text-blue-200 overflow-x-hidden">
+
+    <!-- Bildirim Toast Kutusu -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Üst Bilgi Şeridi (Konum & Hızlı İletişim) -->
+    <div class="bg-slate-900 border-b border-slate-800/90 text-xs py-2 px-4 hidden md:block">
+        <div class="max-w-7xl mx-auto flex items-center justify-between text-slate-400">
+            <div class="flex items-center gap-2">
+                <i class="ph-bold ph-map-pin text-sky-400"></i>
+                <span>Hürriyet Mah. İrfan Züm Cad. 44/B A2 Blok, Temelli TOKİ Konutları, Sincan / Temelli - ANKARA</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="tel:+905529269207" class="hover:text-white flex items-center gap-1.5 font-mono transition-colors">
+                    <i class="ph-bold ph-phone-call text-sky-400"></i>
+                    <span>0552 926 92 07</span>
+                </a>
+                <a href="https://wa.me/905529269207?text=Merhaba%20Genesis%20Tekno%20Lab,%20cihaz%20onar%C4%B1m%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 font-semibold transition-colors">
+                    <i class="ph-bold ph-whatsapp-logo"></i>
+                    <span>WhatsApp Destek Hattı</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Yapışkan Üst Menü -->
+    <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between gap-3 py-2.5 min-h-[72px] md:min-h-[88px]">
+                <!-- Marka Logosu (Geniş ve Belirgin Genesis Tekno Lab Başlığı) -->
+                <a href="#" class="flex items-center gap-3 sm:gap-4 group shrink-0">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-blue-600 via-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform shrink-0">
+                        <i class="ph-bold ph-game-controller text-2xl sm:text-3xl"></i>
+                    </div>
+                    <div class="pr-1 sm:pr-3">
+                        <span class="font-black text-xl sm:text-2xl lg:text-[30px] tracking-tight text-white block leading-none whitespace-nowrap">
+                            GENESİS <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-300">TEKNO LAB</span>
+                        </span>
+                        <span class="text-[11px] sm:text-xs font-mono font-semibold text-sky-300/90 tracking-wider uppercase block mt-1 whitespace-nowrap">
+                            PlayStation • Xbox • PC Onarım Merkezi
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Menü Linkleri -->
+                <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-300">
+                    <a href="#hizmetler" class="hover:text-sky-400 transition-colors whitespace-nowrap">Konsol & PC Hizmetleri</a>
+                    <a href="#ariza-takip" class="hover:text-sky-400 transition-colors whitespace-nowrap">Cihaz Sorgula / Kayıt</a>
+                    <a href="#fiyat-rehberi" class="hover:text-sky-400 transition-colors whitespace-nowrap">Fiyat Rehberi</a>
+                    <a href="#laboratuvar" class="hover:text-sky-400 transition-colors whitespace-nowrap">Laboratuvarımız</a>
+                    <a href="#iletisim" class="hover:text-sky-400 transition-colors whitespace-nowrap">İletişim & Konum</a>
+                </nav>
+
+                <!-- Hızlı Aksiyon Butonları -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="https://wa.me/905529269207?text=Merhaba%20Genesis%20Tekno%20Lab,%20konsol%20veya%20bilgisayar%20tamiri%20i%C3%A7in%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20 whitespace-nowrap">
+                        <i class="ph-bold ph-whatsapp-logo text-lg"></i>
+                        <span>0552 926 92 07</span>
+                    </a>
+                    <a href="#ariza-takip" onclick="switchTab('register')" class="hidden 2xl:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-sky-500/20 whitespace-nowrap">
+                        <i class="ph-bold ph-wrench"></i>
+                        <span>Arıza Kaydı</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Menüyü Aç/Kapat" class="xl:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil / Tablet Açılır Menü -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-5 space-y-2">
+            <a href="#hizmetler" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-sky-400 font-medium">Konsol & PC Hizmetleri</a>
+            <a href="#ariza-takip" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-sky-400 font-medium">Cihaz Durumu Sorgula / Kayıt</a>
+            <a href="#fiyat-rehberi" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-sky-400 font-medium">Fiyat & Süre Rehberi</a>
+            <a href="#laboratuvar" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-sky-400 font-medium">Laboratuvar & Ekipmanlar</a>
+            <a href="#iletisim" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-sky-400 font-medium">İletişim & Konum</a>
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <a href="tel:+905529269207" class="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs">
+                    <i class="ph-bold ph-phone-call text-base"></i> Hemen Ara
+                </a>
+                <a href="https://wa.me/905529269207" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">
+                    <i class="ph-bold ph-whatsapp-logo text-base"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Bölümü (PlayStation & Xbox Oyun Konsolları Ön Planda) -->
+    <section class="relative pt-10 pb-20 lg:pt-14 lg:pb-24 overflow-hidden border-b border-slate-800/60">
+        <!-- Arka Plan Efektleri -->
+        <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] opacity-30 pointer-events-none"></div>
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Sol İçerik -->
+                <div class="lg:col-span-7 space-y-5">
+                    <!-- Geniş ve Görkemli Genesis Tekno Lab Üst Marka Bandı -->
+                    <div class="w-full rounded-2xl bg-gradient-to-r from-blue-950/90 via-slate-900 to-slate-900 border border-sky-500/40 px-4 py-3.5 sm:px-6 sm:py-4 shadow-xl shadow-blue-950/30">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <div class="font-black text-2xl sm:text-3xl lg:text-4xl tracking-tight text-white leading-none">
+                                GENESİS <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-300 to-emerald-300">TEKNO LAB</span>
+                            </div>
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-mono font-bold self-start sm:self-auto shrink-0">
+                                <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                                <span>PLAYSTATION & XBOX UZMANI</span>
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-300 mt-2">
+                            <span class="inline-flex items-center gap-1.5 font-medium">
+                                <i class="ph-bold ph-map-pin text-amber-400"></i>
+                                <span>Ankara / Sincan – Temelli</span>
+                            </span>
+                            <span class="text-slate-600">•</span>
+                            <a href="tel:+905529269207" class="font-mono font-bold text-sky-400 hover:underline">0552 926 92 07</a>
+                        </div>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-white tracking-tight leading-[1.14]">
+                        PlayStation & Xbox <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-400 to-emerald-400">Oyun Konsolları Tamiri</span> ve Bilgisayar Teknik Servisi
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                        <strong class="text-white">Genesis Tekno Lab</strong> olarak özellikle <strong class="text-sky-400">PlayStation 5, PS5 Pro, PS4 ve PS3</strong> başta olmak üzere tüm Xbox oyun konsolları, DualSense kontrolcüler ve Gaming bilgisayarlar için anakart seviyesinde garantili onarım sağlıyoruz.
+                    </p>
+
+                    <!-- Aksiyon Butonları -->
+                    <div class="flex flex-col sm:flex-row flex-wrap gap-3.5 pt-1">
+                        <a href="#ariza-takip" onclick="switchTab('register')" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/30 transition-all">
+                            <i class="ph-bold ph-clipboard-text text-xl"></i>
+                            <span>Arıza Kaydı Oluştur</span>
+                        </a>
+                        <a href="#ariza-takip" onclick="switchTab('track')" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-sm sm:text-base transition-all">
+                            <i class="ph-bold ph-magnifying-glass text-xl text-sky-400"></i>
+                            <span>Cihaz Durumu Sorgula</span>
+                        </a>
+                        <a href="https://wa.me/905529269207?text=Merhaba%20Genesis%20Tekno%20Lab,%20PlayStation%20/%20konsol%20tamiri%20i%C3%A7in%20fiyat%20ve%20randevu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-sm sm:text-base transition-all">
+                            <i class="ph-bold ph-whatsapp-logo text-xl text-emerald-400"></i>
+                            <span>WhatsApp Hızlı Destek</span>
+                        </a>
+                    </div>
+
+                    <!-- PlayStation Sembolleri & İstatistik Şeridi -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80">
+                        <div>
+                            <div class="text-xl sm:text-3xl font-extrabold text-sky-400 font-mono">PS5 / PS4</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-0.5">HDMI, Sıvı Metal & BGA</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-3xl font-extrabold text-emerald-400 font-mono">XBOX / PC</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Güç & Anakart Onarımı</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-3xl font-extrabold text-amber-400 font-mono">6 AY</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Parça & İşçilik Garantisi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Kart: PlayStation & Konsol Laboratuvar Monitörü -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-5 sm:p-6 shadow-2xl relative">
+                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
+                            <div class="flex items-center gap-2 text-xs font-mono text-sky-400 font-bold">
+                                <span class="tracking-widest">△ ○ × □</span>
+                                <span class="text-slate-600">|</span>
+                                <span class="text-slate-300">GENESİS CONSOLE LAB</span>
+                            </div>
+                            <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[11px] font-mono">AÇIK • TEMELLİ</span>
+                        </div>
+
+                        <div class="space-y-3.5">
+                            <!-- Öne Çıkan PlayStation İşlemi -->
+                            <div class="p-4 rounded-xl bg-gradient-to-r from-blue-950/70 to-slate-950 border border-sky-500/40 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
+                                        <i class="ph-bold ph-game-controller text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold text-white">PlayStation 5 & PS5 Pro Özel Servis</div>
+                                        <div class="text-xs text-sky-300/80 font-mono">HDMI 2.1 • Sıvı Metal • Mavi Işık (BLOD)</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-300 text-[11px] font-mono font-bold shrink-0">ÖNCELİKLİ</span>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800/90 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                        <i class="ph-bold ph-cpu text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-white">Xbox Series X/S & One Tamiri</div>
+                                        <div class="text-xs text-slate-400 font-mono">Güç Devresi • Retimer IC • SSD Klonlama</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-[11px] font-mono font-semibold shrink-0">GARANTİLİ</span>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800/90 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+                                        <i class="ph-bold ph-joystick text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-white">DualSense & Xbox Kol Onarımı</div>
+                                        <div class="text-xs text-slate-400 font-mono">Manyetik Hall Effect Analog & R2/L2</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-[11px] font-mono font-semibold shrink-0">AYNI GÜN</span>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800/90 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
+                                        <i class="ph-bold ph-laptop text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-white">Gaming Laptop & PC Anakart</div>
+                                        <div class="text-xs text-slate-400 font-mono">Kısa Devre • Ekran Kartı • Termal Bakım</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-400 text-[11px] font-mono font-semibold shrink-0">ÜCRETSİZ TESPİT</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                            <span>Sincan / Temelli Elden Teslim & Kargo</span>
+                            <a href="tel:+905529269207" class="text-sky-400 hover:underline font-mono font-bold">0552 926 92 07</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hizmetlerimiz Bölümü (PlayStation Ön Planda) -->
+    <section id="hizmetler" class="py-20 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-mono uppercase tracking-widest text-sky-400 font-semibold">Genesis Tekno Lab Uzmanlıkları</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">PlayStation, Xbox ve Bilgisayar Onarım Hizmetleri</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Oyun konsollarınızı ve bilgisayarlarınızı deneme-yanılma yöntemiyle değil, mikroskop altında ve şema destekli profesyonel ekipmanlarla onarıyoruz.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Kart 1: ÖNE ÇIKAN - PlayStation 5 & PS5 Pro Özel Onarım -->
+                <div class="lg:col-span-2 group rounded-2xl bg-gradient-to-br from-blue-950/60 via-slate-900 to-slate-900 border-2 border-sky-500/50 hover:border-sky-400 p-6 sm:p-8 transition-all relative overflow-hidden shadow-xl shadow-blue-950/30">
+                    <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-sky-500 text-slate-950 font-mono text-[11px] font-extrabold uppercase tracking-wider">
+                        Ana Uzmanlık Alanımız
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-5 group-hover:bg-sky-500 group-hover:text-slate-950 transition-colors">
+                        <i class="ph-bold ph-game-controller text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-white mb-2.5">PlayStation 5 & PS5 Pro Anakart, HDMI ve Sıvı Metal Onarımı</h3>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5 max-w-2xl">
+                        PS5 ve PS5 Pro cihazlarda darbe sonucu kırılan veya görüntü vermeyen HDMI 2.1 port değişimi, HDMI encoder entegresi (MN864739), güney köprüsü/Wi-Fi çipi onarımı, açılmama (mavi ışık / bip sesi) ve aşırı ısınma sorunları için orijinal sıvı metal yenileme işlemleri.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200 font-mono">
+                        <div class="flex items-center gap-2 bg-slate-950/70 px-3 py-2 rounded-lg border border-slate-800">
+                            <i class="ph-bold ph-check-circle text-sky-400 text-base"></i> Orijinal PS5 HDMI 2.1 Soket & Yol Onarımı
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-950/70 px-3 py-2 rounded-lg border border-slate-800">
+                            <i class="ph-bold ph-check-circle text-sky-400 text-base"></i> Thermal Grizzly Conductonaut Sıvı Metal
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-950/70 px-3 py-2 rounded-lg border border-slate-800">
+                            <i class="ph-bold ph-check-circle text-sky-400 text-base"></i> UART Kod Okuma ile Nokta Atışı Arıza Tespiti
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-950/70 px-3 py-2 rounded-lg border border-slate-800">
+                            <i class="ph-bold ph-check-circle text-sky-400 text-base"></i> Güç Kaynağı (PSU) & Sıvı Teması Kurtarma
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kart 2: PlayStation 4 & PS3 Tamiri -->
+                <div class="group rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-sky-500/50 p-6 transition-all hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-5 group-hover:bg-sky-500 group-hover:text-slate-950 transition-colors">
+                            <i class="ph-bold ph-cpu text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">PlayStation 4 (Fat / Slim / Pro) & PS3 Onarımı</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                            PS4 Mavi Işık (BLOD), beyaz ışık (görüntü yok), APU/RSX BGA reballing, disk sürücü mekanizma sorunları, fan sesi ve detaylı iç temizlik & termal macun bakımı.
+                        </p>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-1.5 font-mono pt-3 border-t border-slate-800/80">
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-sky-400"></i> Mavi Işık (BLOD) & BGA Reballing</li>
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-sky-400"></i> PS4 Pro Sessiz Fan & Termal Ped Bakımı</li>
+                    </ul>
+                </div>
+
+                <!-- Kart 3: Xbox Series X/S & Xbox One Servisi -->
+                <div class="group rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 p-6 transition-all hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-5 group-hover:bg-emerald-500 group-hover:text-slate-950 transition-colors">
+                            <i class="ph-bold ph-lightning text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Xbox Series X/S & Xbox One Tamiri</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                            Açılıp hemen kapanma (güç devresi kısa devresi), HDMI 2.1 port ve retimer çipi değişimi, dahili NVMe SSD arızaları ve soğutma bloğu bakımı.
+                        </p>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-1.5 font-mono pt-3 border-t border-slate-800/80">
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-emerald-400"></i> Series X / S HDMI & Güç Kartı Onarımı</li>
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-emerald-400"></i> Orijinal SSD Bölümlendirme & Kurtarma</li>
+                    </ul>
+                </div>
+
+                <!-- Kart 4: DualSense & Xbox Kontrolcü Tamiri -->
+                <div class="group rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/50 p-6 transition-all hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-5 group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
+                            <i class="ph-bold ph-joystick text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">DualSense & Xbox Kol (Gamepad) Tamiri</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                            Analog kayması (Drift) sorununa kesin çözüm olan manyetik <strong>Hall Effect</strong> analog montajı, R2/L2 adaptif tetik dişlisi, batarya ve Type-C şarj soketi değişimi.
+                        </p>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-1.5 font-mono pt-3 border-t border-slate-800/80">
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-amber-400"></i> Ömürlük Hall Effect Analog Upgrade</li>
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-amber-400"></i> DualSense Edge & Elite Series 2 Tamiri</li>
+                    </ul>
+                </div>
+
+                <!-- Kart 5: Bilgisayar & Gaming Laptop Teknik Servisi -->
+                <div class="group rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-indigo-500/50 p-6 transition-all hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-5 group-hover:bg-indigo-500 group-hover:text-slate-950 transition-colors">
+                            <i class="ph-bold ph-laptop text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Bilgisayar & Gaming Laptop Teknik Servisi</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                            Gaming dizüstü bilgisayar ve masaüstü sistemlerde anakart kısa devre onarımı, ekran kartı (GPU) tamiri, BIOS yazma, ekran/klavye değişimi ve termal bakım.
+                        </p>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-1.5 font-mono pt-3 border-t border-slate-800/80">
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-indigo-400"></i> Anakart Komponent & Şarj Devresi Tamiri</li>
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-indigo-400"></i> Gaming PC Toplama & Termal Optimizasyon</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İnteraktif Arıza Kaydı & Cihaz Durum Sorgulama Merkezi -->
+    <section id="ariza-takip" class="py-20 bg-slate-900/40 border-y border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-mono uppercase tracking-widest text-sky-400 font-semibold">Genesis Tekno Lab Canlı Portal</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Cihaz Durumu Sorgulama & Arıza Kaydı</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Servisteki PlayStation, Xbox veya bilgisayarınızın güncel durumunu takip kodunuzla sorgulayabilir ya da hızlıca yeni servis kaydı açabilirsiniz.
+                </p>
+            </div>
+
+            <!-- Sekme (Tab) Seçici -->
+            <div class="flex justify-center mb-8">
+                <div class="inline-flex p-1.5 rounded-2xl bg-slate-950 border border-slate-800">
+                    <button id="tab-btn-track" onclick="switchTab('track')" class="flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold transition-all bg-sky-500 text-slate-950 shadow-lg">
+                        <i class="ph-bold ph-magnifying-glass"></i>
+                        <span>Cihaz Durumu Sorgula</span>
+                    </button>
+                    <button id="tab-btn-register" onclick="switchTab('register')" class="flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold transition-all text-slate-400 hover:text-white">
+                        <i class="ph-bold ph-plus-circle"></i>
+                        <span>Yeni Arıza Kaydı Oluştur</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SEKME 1: CİHAZ DURUMU SORGULAMA -->
+            <div id="panel-track" class="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-10 shadow-2xl">
+                <div class="max-w-2xl mx-auto">
+                    <label for="tracking-input" class="block text-sm font-medium text-slate-300 mb-2">Servis Takip Kodunuzu Girin</label>
+                    <form id="tracking-form" class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i class="ph-bold ph-barcode absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></i>
+                            <input type="text" id="tracking-input" placeholder="Örn: GTL-2026-101" class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none text-white font-mono uppercase tracking-wider placeholder:text-slate-600" required>
+                        </div>
+                        <button type="submit" class="px-7 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20">
+                            <i class="ph-bold ph-magnifying-glass text-lg"></i>
+                            <span>Sorgula</span>
+                        </button>
+                    </form>
+
+                    <!-- Hızlı Örnek Kod Çipleri -->
+                    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="text-slate-400">Örnek Kayıtlar (Tıklayın):</span>
+                        <div id="sample-chips" class="flex flex-wrap gap-2">
+                            <button type="button" onclick="quickSearch('GTL-2026-101')" class="px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-sky-500/40 text-sky-400 font-mono transition-colors">GTL-2026-101 (PS5)</button>
+                            <button type="button" onclick="quickSearch('GTL-2026-102')" class="px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-emerald-500/40 text-emerald-400 font-mono transition-colors">GTL-2026-102 (Xbox)</button>
+                            <button type="button" onclick="quickSearch('GTL-2026-103')" class="px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-amber-500/40 text-amber-400 font-mono transition-colors">GTL-2026-103 (DualSense)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sorgu Sonucu Alanı -->
+                <div id="tracking-result" class="mt-10 pt-8 border-t border-slate-800"></div>
+            </div>
+
+            <!-- SEKME 2: YENİ ARIZA KAYDI OLUŞTUR -->
+            <div id="panel-register" class="hidden rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-10 shadow-2xl">
+                <form id="repair-register-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Müşteri Ad Soyad -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Adınız Soyadınız *</label>
+                            <input type="text" id="reg-name" required placeholder="Örn: Emre Kaya" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none text-white placeholder:text-slate-600">
+                        </div>
+
+                        <!-- Telefon Numarası -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Telefon Numaranız *</label>
+                            <input type="tel" id="reg-phone" required placeholder="Örn: 0552 926 92 07" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none text-white placeholder:text-slate-600">
+                        </div>
+
+                        <!-- Cihaz Kategorisi (PlayStation En Üstte) -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Cihaz Türü *</label>
+                            <select id="reg-category" required class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none text-white">
+                                <option value="PlayStation 5 / PS5 Pro">PlayStation 5 / PS5 Pro</option>
+                                <option value="PlayStation 4 (Fat / Slim / Pro)">PlayStation 4 (Fat / Slim / Pro)</option>
+                                <option value="PlayStation 3">PlayStation 3</option>
+                                <option value="DualSense / DualShock Oyun Kolu">DualSense / DualShock Oyun Kolu</option>
+                                <option value="Xbox Series X / Series S">Xbox Series X / Series S</option>
+                                <option value="Xbox One / Xbox Kontrolcü">Xbox One / Xbox Kontrolcü</option>
+                                <option value="Gaming Laptop / Masaüstü Bilgisayar">Gaming Laptop / Masaüstü Bilgisayar</option>
+                            </select>
+                        </div>
+
+                        <!-- Marka & Model -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Model & Depolama / Seri Detayı *</label>
+                            <input type="text" id="reg-model" required placeholder="Örn: PS5 Diskli Sürüm CFI-1216A / Asus TUF Gaming" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none text-white placeholder:text-slate-600">
+                        </div>
+                    </div>
+
+                    <!-- Teslimat Yöntemi -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Teslimat Tercihi</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-950 border border-slate-700 cursor-pointer hover:border-sky-500/50">
+                                <input type="radio" name="delivery" value="Temelli Şubeye Elden Teslim" checked class="accent-sky-500 w-4 h-4">
+                                <span class="text-sm text-slate-200">Sincan / Temelli Merkezimize Elden Teslim</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-950 border border-slate-700 cursor-pointer hover:border-sky-500/50">
+                                <input type="radio" name="delivery" value="Kargo ile Gönderim" class="accent-sky-500 w-4 h-4">
+                                <span class="text-sm text-slate-200">Ankara İçi / Türkiye Geneli Kargo ile Gönderim</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Arıza Açıklaması -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Arıza Belirtileri ve Açıklama *</label>
+                        <textarea id="reg-issue" rows="3" required placeholder="Cihazdaki arızayı kısaca yazın (Örn: PS5 açılıyor mavi ışık yanıyor ama TV'ye görüntü gelmiyor, HDMI girişi sallanıyor...)" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none text-white placeholder:text-slate-600"></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                        <p class="text-xs text-slate-400">
+                            <i class="ph-bold ph-info text-sky-400"></i> Kayıt sonrası takip kodunuz oluşur; dilerseniz tek tıkla WhatsApp hattımıza (<span class="text-white font-mono">0552 926 92 07</span>) iletebilirsiniz.
+                        </p>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-paper-plane-tilt text-lg"></i>
+                            <span>Arıza Kaydını Oluştur</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Yeni Kayıt Başarı Kartı -->
+                <div id="register-success-box" class="hidden mt-8 p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+                    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2 text-emerald-400 font-bold text-lg">
+                                <i class="ph-bold ph-check-circle text-2xl"></i>
+                                <span>Servis Kaydınız Oluşturuldu!</span>
+                            </div>
+                            <p class="text-sm text-slate-300 mt-1">
+                                Takip Kodunuz: <span id="generated-code" class="font-mono font-bold text-white bg-slate-950 px-2.5 py-1 rounded border border-slate-700 select-all"></span>
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 w-full lg:w-auto">
+                            <button type="button" onclick="copyGeneratedCode()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+                                <i class="ph-bold ph-copy"></i> Kodu Kopyala
+                            </button>
+                            <button type="button" id="view-new-ticket-btn" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="ph-bold ph-eye"></i> Durumu Görüntüle
+                            </button>
+                            <a id="send-whatsapp-ticket-btn" href="https://wa.me/905529269207" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="ph-bold ph-whatsapp-logo text-base"></i> WhatsApp'a Gönder
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fiyat & Süre Rehberi -->
+    <section id="fiyat-rehberi" class="py-20 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-sky-400 font-semibold">Şeffaf Fiyatlandırma</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">PlayStation, Xbox & PC Onarım Süre ve Fiyat Rehberi</h2>
+                </div>
+                <p class="text-sm text-slate-400 max-w-md">
+                    Kesin fiyat ücretsiz arıza tespiti sonrasında onayınıza sunulur. Onayınız olmadan hiçbir işlem yapılmaz.
+                </p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/60">
+                <table class="w-full text-left border-collapse min-w-[660px]">
+                    <thead>
+                        <tr class="border-b border-slate-800 bg-slate-900 text-xs font-mono uppercase text-slate-400">
+                            <th class="py-4 px-6">Konsol / Bilgisayar İşlem Türü</th>
+                            <th class="py-4 px-6">Ortalama Süre</th>
+                            <th class="py-4 px-6">Tahmini Fiyat Aralığı</th>
+                            <th class="py-4 px-6">Garanti</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/80 text-sm">
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="py-4 px-6 font-semibold text-white">Detaylı Arıza Tespiti (UART & Termal Kamera Analizi)</td>
+                            <td class="py-4 px-6 font-mono text-slate-300">24 Saat</td>
+                            <td class="py-4 px-6 font-mono font-bold text-emerald-400">ÜCRETSİZ</td>
+                            <td class="py-4 px-6 text-slate-400">-</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors bg-blue-950/15">
+                            <td class="py-4 px-6 font-semibold text-sky-300">PlayStation 5 / PS5 Pro HDMI 2.1 Port Değişimi</td>
+                            <td class="py-4 px-6 font-mono text-slate-300">Aynı Gün / 1 İş Günü</td>
+                            <td class="py-4 px-6 font-mono text-sky-400">1.600 ₺ - 2.300 ₺</td>
+                            <td class="py-4 px-6 text-slate-300">6 Ay</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors bg-blue-950/15">
+                            <td class="py-4 px-6 font-semibold text-sky-300">PS5 Sıvı Metal Yenileme & Detaylı Soğutma Bakımı</td>
+                            <td class="py-4 px-6 font-mono text-slate-300">Aynı Gün (3 Saat)</td>
+                            <td class="py-4 px-6 font-mono text-sky-400">1.100 ₺ - 1.500 ₺</td>
+                            <td class="py-4 px-6 text-slate-300">6 Ay</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="py-4 px-6 font-semibold text-white">DualSense / Xbox Kol Hall Effect Analog Değişimi (Çift)</td>
+                            <td class="py-4 px-6 font-mono text-slate-300">Aynı Gün (1-2 Saat)</td>
+                            <td class="py-4 px-6 font-mono text-amber-400">750 ₺ - 1.150 ₺</td>
+                            <td class="py-4 px-6 text-slate-300">6 Ay</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="py-4 px-6 font-semibold text-white">PS4 / Xbox Series X/S Güç Devresi & Anakart Onarımı</td>
+                            <td class="py-4 px-6 font-mono text-slate-300">1 - 3 İş Günü</td>
+                            <td class="py-4 px-6 font-mono text-emerald-400">1.500 ₺ - 3.500 ₺</td>
+                            <td class="py-4 px-6 text-slate-300">6 Ay</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/40 transition-colors">
+                            <td class="py-4 px-6 font-semibold text-white">Gaming Laptop / PC Anakart & Ekran Kartı Onarımı</td>
+                            <td class="py-4 px-6 font-mono text-slate-300">2 - 4 İş Günü</td>
+                            <td class="py-4 px-6 font-mono text-indigo-400">1.800 ₺ - 4.800 ₺</td>
+                            <td class="py-4 px-6 text-slate-300">6 Ay</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Laboratuvar Ekipmanları & Kalite Standartları -->
+    <section id="laboratuvar" class="py-20 bg-slate-900/40 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold">Genesis Tekno Lab Altyapısı</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                        Konsol Anakartlarına Özel Hassas Ölçüm & Lehimleme
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Yeni nesil PlayStation 5 ve Xbox Series X anakartları çok katmanlı yapıları ve sıvı metal soğutma sistemleri nedeniyle özel uzmanlık gerektirir. Laboratuvarımızda her işlem ESD korumalı istasyonlarda gerçekleştirilir.
+                    </p>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                        <div class="flex items-center gap-2 text-sky-400 font-semibold text-sm">
+                            <i class="ph-bold ph-shield-check text-lg"></i>
+                            <span>Onarılmayan Cihazdan Ücret Alınmaz</span>
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            Arıza tespiti sonrasında fiyat onaylanmazsa cihazınız hiçbir servis ücreti alınmadan teslim edilir.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center mb-4">
+                            <i class="ph-bold ph-terminal-window text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1.5">PS5 UART Hata Kodu Okuyucu</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Açılmayan PlayStation 5 anakartlarının iç bellek hata kodlarını UART arayüzüyle okuyarak arızalı entegreyi nokta atışı buluyoruz.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
+                            <i class="ph-bold ph-camera text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1.5">Yüksek Çözünürlüklü Termal Kamera</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Konsol ve laptop anakartlarındaki kısa devre yapan SMD kapasitörleri karta ısı stresi vermeden saniyeler içinde tespit ediyoruz.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
+                            <i class="ph-bold ph-fire text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1.5">BGA Rework & Mikro Lehimleme</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Trinoküler mikroskop ve kontrollü sıcak hava/kızılötesi istasyonlarla HDMI yol onarımı ve çipset değişimi yapıyoruz.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-4">
+                            <i class="ph-bold ph-gauge text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-1.5">Gamepad Kalibrasyon Test Cihazı</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Hall Effect analog değişimi sonrası DualSense ve Xbox kontrolcülerin dairesellik ve merkez hassasiyetini yazılımla kalibre ediyoruz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sıkça Sorulan Sorular -->
+    <section class="py-20 bg-slate-950">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-sky-400 font-semibold">Merak Edilenler</span>
+                <h2 class="text-3xl font-extrabold text-white mt-2">Sıkça Sorulan Sorular</h2>
+            </div>
+
+            <div class="space-y-3" id="faq-container">
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-semibold text-white hover:text-sky-400 transition-colors">
+                        <span>PlayStation 5 HDMI soket değişimi ne kadar sürer?</span>
+                        <i class="ph-bold ph-caret-down text-lg transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
+                        Standart karbon potansiyometreli analoglar zamanla aşınır. Genesis Tekno Lab olarak temas etmeyen manyetik sensörlü <strong>Hall Effect</strong> analog modülleri takıyor ve yazılımsal merkez kalibrasyonu yaparak drift sorununu kalıcı olarak çözüyoruz.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-semibold text-white hover:text-sky-400 transition-colors">
+                        <span>DualSense kolumda analog kayması (drift) var, kalıcı çözümü nedir?</span>
+                        <i class="ph-bold ph-caret-down text-lg transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
+                        Standart karbon potansiyometreli analoglar zamanla aşınır. Genesiz Tekno Lab olarak temas etmeyen manyetik sensörlü <strong>Hall Effect</strong> analog modülleri takıyor ve yazılımsal merkez kalibrasyonu yaparak drift sorununu kalıcı olarak çözüyoruz.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-semibold text-white hover:text-sky-400 transition-colors">
+                        <span>Ankara dışından veya Sincan / Temelli dışından kargo gönderebilir miyim?</span>
+                        <i class="ph-bold ph-caret-down text-lg transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
+                        Evet! Sincan / Temelli merkezimize elden teslim edebileceğiniz gibi Ankara'nın tüm ilçelerinden ve Türkiye'nin her yerinden kargo ile cihazınızı gönderebilirsiniz. Gönderim öncesi <strong>0552 926 92 07</strong> WhatsApp hattımızdan paketleme ve gönderim bilgisi alabilirsiniz.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-semibold text-white hover:text-sky-400 transition-colors">
+                        <span>Arıza tespiti ücretsiz mi ve garanti süresi ne kadar?</span>
+                        <i class="ph-bold ph-caret-down text-lg transition-transform duration-200"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
+                        Tüm oyun konsolu ve bilgisayar arıza tespitlerimiz tamamen ücretsizdir. Onayınızla yapılan tüm onarımlar 6 ay Genesis Tekno Lab parça ve işçilik garantisi altındadır.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İletişim & Konum Bölümü (Footer) -->
+    <footer id="iletisim" class="bg-slate-900 border-t border-slate-800 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                <!-- Marka & Doğrudan İletişim (5 Kolon) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-sky-500 flex items-center justify-center text-white">
+                            <i class="ph-bold ph-game-controller text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="font-extrabold text-xl text-white block leading-none">GENESİS <span class="text-sky-400">TEKNO LAB</span></span>
+                            <span class="text-[11px] font-mono text-slate-400">PlayStation & Xbox Konsol ve PC Teknik Servisi</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        PlayStation 5, PS5 Pro, PS4, PS3, Xbox Series X/S oyun konsolları, DualSense kontrolcüler ve bilgisayarlarınız için Ankara Sincan Temelli'de profesyonel teknik servis hizmeti.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <a href="tel:+905529269207" class="flex-1 py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-sky-500/20">
+                            <i class="ph-bold ph-phone-call text-lg"></i>
+                            <span>0552 926 92 07</span>
+                        </a>
+                        <a href="https://wa.me/905529269207?text=Merhaba%20Genesis%20Tekno%20Lab,%20servis%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-emerald-500/20">
+                            <i class="ph-bold ph-whatsapp-logo text-lg"></i>
+                            <span>WhatsApp Yaz</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Adres & Harita Yol Tarifi (4 Kolon) -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Adres & Konum</h4>
+                    <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+                        <p class="text-sm text-slate-300 flex items-start gap-2.5 leading-relaxed">
+                            <i class="ph-bold ph-map-pin text-sky-400 text-xl shrink-0 mt-0.5"></i>
+                            <span>Hürriyet Mahallesi, İrfan Züm Caddesi 44/B, A2 Blok, Temelli TOKİ Konutları, Sincan / Temelli, ANKARA</span>
+                        </p>
+                        <a href="https://www.google.com/maps/search/?api=1&query=H%C3%BCrriyet+Mahallesi+%C4%B0rfan+Z%C3%BCm+Caddesi+44%2FB+Temelli+TOK%C4%B0+Konutlar%C4%B1+Sincan+Ankara" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-sky-400 hover:text-sky-300 transition-colors">
+                            <i class="ph-bold ph-navigation-arrow"></i>
+                            <span>Google Haritalar'da Yol Tarifi Al →</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Çalışma Saatleri & Hızlı Bağlantılar (3 Kolon) -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Çalışma Saatleri</h4>
+                    <ul class="text-sm text-slate-400 space-y-2 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+                        <li class="flex justify-between">
+                            <span>Hafta İçi:</span>
+                            <span class="text-white font-mono">09:30 - 19:30</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Cumartesi:</span>
+                            <span class="text-white font-mono">10:00 - 18:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Pazar:</span>
+                            <span class="text-amber-400 font-mono text-xs">Randevulu Servis</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 Genesis Tekno Lab — PlayStation, Xbox Oyun Konsolları ve Bilgisayar Teknik Servisi. Tüm hakları saklıdır.</p>
+                <div class="flex gap-5">
+                    <a href="#hizmetler" class="hover:text-slate-300">Hizmetler</a>
+                    <a href="#ariza-takip" class="hover:text-slate-300">Cihaz Sorgula</a>
+                    <a href="#fiyat-rehberi" class="hover:text-slate-300">Fiyat Rehberi</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Uygulama Mantığı -->
+    <script>
+        // Örnek ve canlı olarak güncellenebilen servis kayıtları
+        const repairTickets = {
+            "GTL-2026-101": {
+                code: "GTL-2026-101",
+                customer: "Burak Y***",
+                device: "Sony PlayStation 5 (CFI-1216A)",
+                category: "PlayStation 5 / PS5 Pro",
+                issue: "TV'ye görüntü gelmiyor (HDMI girişi darbe almış) ve oyunda fan sesi yükseliyor.",
+                date: "24.11.2026",
+                stage: 4,
+                estimatedCost: "2.150 ₺ (Müşteri Onaylı)",
+                techNote: "Orijinal PS5 HDMI 2.1 portu mikroskop altında yenilendi, HDMI encoder entegresi ölçüldü. APU üzerindeki kurumuş sıvı metal temizlenip Thermal Grizzly Conductonaut uygulandı. 4K 120Hz testleri devam ediyor."
+            },
+            "GTL-2026-102": {
+                code: "GTL-2026-102",
+                customer: "Kaan T***",
+                device: "Microsoft Xbox Series X 1TB",
+                category: "Xbox Series X / Series S",
+                issue: "Açma tuşuna basınca ışık yanıp 2 saniye sonra kapanıyor.",
+                date: "25.11.2026",
+                stage: 3,
+                estimatedCost: "2.400 ₺ (Müşteri Onaylı)",
+                techNote: "Güç besleme hattındaki kısa devre termal kamera ile tespit edildi. Arızalı MOSFET ve kontrolcü entegre değişimi yapılıyor."
+            },
+            "GTL-2026-103": {
+                code: "GTL-2026-103",
+                customer: "Mert A***",
+                device: "PS5 DualSense Kontrolcü (2 Adet)",
+                category: "DualSense / DualShock Oyun Kolu",
+                issue: "Sol ve sağ analoglarda yukarı doğru sürekli kayma (Drift) ve R2 tetik yumuşaması.",
+                date: "26.11.2026",
+                stage: 5,
+                estimatedCost: "950 ₺",
+                techNote: "Manyetik Hall Effect analog modülleri montajı yapıldı, yazılımsal merkez kalibrasyonu tamamlandı ve R2 yay mekanizması yenilendi. Teslime hazır."
+            }
+        };
+
+        const stagesList = [
+            { id: 1, title: "Kabul Edildi", icon: "ph-package" },
+            { id: 2, title: "Arıza Tespiti", icon: "ph-magnifying-glass" },
+            { id: 3, title: "Parça / Onarım", icon: "ph-wrench" },
+            { id: 4, title: "Test & Kalite Kontrol", icon: "ph-check-square" },
+            { id: 5, title: "Teslime Hazır", icon: "ph-confetti" }
+        ];
+
+        // Toast Bildirim Sistemi
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const styles = {
+                success: 'bg-slate-900 border-emerald-500/50 text-emerald-300',
+                error: 'bg-slate-900 border-rose-500/50 text-rose-300',
+                info: 'bg-slate-900 border-sky-500/50 text-sky-300'
+            };
+
+            const icons = {
+                success: 'ph-check-circle text-emerald-400',
+                error: 'ph-warning-circle text-rose-400',
+                info: 'ph-info text-sky-400'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 p-4 rounded-xl border shadow-2xl backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+            toast.innerHTML = `
+                <i class="ph-bold ${icons[type] || icons.info} text-xl shrink-0"></i>
+                <span class="text-xs sm:text-sm font-medium text-slate-200">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Mobil Menü
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Sekme Geçişi
+        function switchTab(tabName) {
+            const trackPanel = document.getElementById('panel-track');
+            const regPanel = document.getElementById('panel-register');
+            const trackBtn = document.getElementById('tab-btn-track');
+            const regBtn = document.getElementById('tab-btn-register');
+
+            if (tabName === 'track') {
+                trackPanel.classList.remove('hidden');
+                regPanel.classList.add('hidden');
+                trackBtn.className = "flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold transition-all bg-sky-500 text-slate-950 shadow-lg";
+                regBtn.className = "flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold transition-all text-slate-400 hover:text-white";
+            } else {
+                trackPanel.classList.add('hidden');
+                regPanel.classList.remove('hidden');
+                regBtn.className = "flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold transition-all bg-sky-500 text-slate-950 shadow-lg";
+                trackBtn.className = "flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold transition-all text-slate-400 hover:text-white";
+            }
+        }
+
+        // Takip Sonucu Gösterimi
+        function renderTrackingResult(codeInput) {
+            const cleanCode = codeInput.trim().toUpperCase();
+            const resultContainer = document.getElementById('tracking-result');
+            const ticket = repairTickets[cleanCode];
+
+            if (!ticket) {
+                resultContainer.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-center max-w-lg mx-auto">
+                        <i class="ph-bold ph-warning-circle text-4xl text-rose-400 mb-2"></i>
+                        <h4 class="text-lg font-bold text-white">Kayıt Bulunamadı</h4>
+                        <p class="text-sm text-slate-400 mt-1">
+                            "<span class="font-mono text-rose-300">${cleanCode}</span>" koduna ait aktif bir kayıt bulunamadı. Kodu kontrol edebilir veya <a href="https://wa.me/905529269207" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">0552 926 92 07</a> WhatsApp hattımızdan bilgi alabilirsiniz.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            const timelineHTML = stagesList.map(st => {
+                const isCompleted = st.id < ticket.stage;
+                const isCurrent = st.id === ticket.stage;
+
+                let circleClass = "bg-slate-950 border-slate-700 text-slate-500";
+                let textClass = "text-slate-500";
+                let badge = "";
+
+                if (isCompleted) {
+                    circleClass = "bg-emerald-500 border-emerald-400 text-slate-950";
+                    textClass = "text-emerald-400 font-semibold";
+                } else if (isCurrent) {
+                    circleClass = "bg-sky-500 border-sky-300 text-slate-950 ring-4 ring-sky-500/25 animate-pulse";
+                    textClass = "text-white font-bold";
+                    badge = `<span class="mt-1 inline-block px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-mono">GÜNCEL</span>`;
+                }
+
+                return `
+                    <div class="flex flex-col items-center text-center relative z-10">
+                        <div class="w-11 h-11 rounded-full border-2 flex items-center justify-center text-lg transition-all ${circleClass}">
+                            <i class="ph-bold ${isCompleted ? 'ph-check' : st.icon}"></i>
+                        </div>
+                        <span class="text-xs mt-2.5 ${textClass}">${st.title}</span>
+                        ${badge}
+                    </div>
+                `;
+            }).join('');
+
+            const statusBadge = ticket.stage === 5 
+                ? `<span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">TESLİME HAZIR</span>`
+                : `<span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-400 text-xs font-bold">İŞLEM DEVAM EDİYOR</span>`;
+
+            resultContainer.innerHTML = `
+                <div class="space-y-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-2xl bg-slate-950 border border-slate-800">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <span class="font-mono text-lg font-bold text-sky-400">${ticket.code}</span>
+                                ${statusBadge}
+                                <span class="text-xs text-slate-500 font-mono">Kayıt: ${ticket.date}</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mt-1.5">${ticket.device}</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Müşteri: <span class="text-slate-200">${ticket.customer}</span> • Kategori: <span class="text-slate-200">${ticket.category}</span></p>
+                        </div>
+                        <div class="md:text-right bg-slate-900 px-4 py-3 rounded-xl border border-slate-800">
+                            <div class="text-xs text-slate-400">Tahmini / Onaylı Tutar</div>
+                            <div class="text-lg font-mono font-extrabold text-amber-400">${ticket.estimatedCost}</div>
+                        </div>
+                    </div>
+
+                    <div class="px-2 py-4">
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-6 relative">
+                            ${timelineHTML}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800">
+                            <div class="flex items-center gap-2 text-xs font-mono uppercase text-slate-400 mb-2">
+                                <i class="ph-bold ph-warning text-amber-400"></i>
+                                <span>Bildirilen Arıza</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed">${ticket.issue}</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-blue-950/20 border border-sky-500/30">
+                            <div class="flex items-center gap-2 text-xs font-mono uppercase text-sky-400 mb-2">
+                                <i class="ph-bold ph-stethoscope text-sky-400"></i>
+                                <span>Genesis Tekno Lab Teknisyen Notu</span>
+                            </div>
+                            <p class="text-sm text-slate-200 leading-relaxed">${ticket.techNote}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function quickSearch(code) {
+            document.getElementById('tracking-input').value = code;
+            renderTrackingResult(code);
+        }
+
+        document.getElementById('tracking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            renderTrackingResult(document.getElementById('tracking-input').value);
+        });
+
+        // Yeni Arıza Kaydı Formu
+        let lastCreatedCode = "";
+        document.getElementById('repair-register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('reg-name').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const category = document.getElementById('reg-category').value;
+            const model = document.getElementById('reg-model').value.trim();
+            const issue = document.getElementById('reg-issue').value.trim();
+            const delivery = document.querySelector('input[name="delivery"]:checked').value;
+
+            const randomNum = Math.floor(104 + Math.random() * 890);
+            const newCode = `GTL-2026-${randomNum}`;
+            lastCreatedCode = newCode;
+
+            const dateStr = new Date().toLocaleDateString('tr-TR');
+
+            repairTickets[newCode] = {
+                code: newCode,
+                customer: `${name} (${phone})`,
+                device: model,
+                category: category,
+                issue: issue,
+                date: dateStr,
+                stage: 1,
+                estimatedCost: "Ücretsiz Tespit Bekleniyor",
+                techNote: `Genesis Tekno Lab online kaydı oluşturuldu (${delivery}). Cihaz laboratuvara ulaştığında arıza tespiti başlatılacaktır.`
+            };
+
+            const chipsContainer = document.getElementById('sample-chips');
+            const newChip = document.createElement('button');
+            newChip.type = 'button';
+            newChip.onclick = () => quickSearch(newCode);
+            newChip.className = "px-3 py-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 font-mono transition-colors";
+            newChip.textContent = `${newCode} (Yeni)`;
+            chipsContainer.appendChild(newChip);
+
+            document.getElementById('generated-code').textContent = newCode;
+            document.getElementById('register-success-box').classList.remove('hidden');
+
+            // WhatsApp mesaj linkini dinamik olarak hazırla
+            const waText = encodeURIComponent(`Merhaba Genesis Tekno Lab, web sitenizden arıza kaydı oluşturdum.\nTakip Kodu: ${newCode}\nAd Soyad: ${name}\nCihaz: ${category} - ${model}\nArıza: ${issue}`);
+            document.getElementById('send-whatsapp-ticket-btn').href = `https://wa.me/905529269207?text=${waText}`;
+
+            document.getElementById('view-new-ticket-btn').onclick = function() {
+                switchTab('track');
+                quickSearch(newCode);
+            };
+
+            showToast(`Servis kaydınız oluşturuldu! Takip Kodunuz: ${newCode}`, 'success');
+            this.reset();
+        });
+
+        function copyGeneratedCode() {
+            if (!lastCreatedCode) return;
+            const tempInput = document.createElement('input');
+            tempInput.value = lastCreatedCode;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Takip kodu (${lastCreatedCode}) panoya kopyalandı!`, 'info');
+            } catch (err) {
+                showToast('Kopyalama başarısız oldu, kodu manuel seçebilirsiniz.', 'error');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            answer.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            quickSearch('GTL-2026-101');
+        });
+    </script>
+</body>
+</html>
